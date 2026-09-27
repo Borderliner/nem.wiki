@@ -122,6 +122,9 @@ These work everywhere, unless a mode or a prompt below gives a key a meaning of 
 | `C-r` | `isearch-backward` | Search incrementally backward as you type. |
 | `M-%` | `query-replace` | Replace occurrences of a string, asking about each one. |
 | `M-s o` | `occur` | List the lines of this buffer that match a regexp, each leading to its line. |
+| `M-s r` | `rg` | Search a directory's files as the pattern is typed, ripgrep's options and all; C-u asks where. |
+| `M-s f` | `fzf` | Open a file anywhere under a directory, found by a few letters of its path; C-u asks where. |
+| `M-s l` | `fzf-lines` | Go to a line of the buffer, found by a few letters of it. |
 
 ### Files
 
@@ -306,6 +309,8 @@ While candidates are listed, the keys that page and jump through a buffer move t
 | `M-v` `<pgup>` | Previous page of candidates. |
 | `M-<` | First candidate. |
 | `M->` | Last candidate. |
+
+The list narrows as you type, fuzzily - `fwc` finds `forward-char` - and reads fzf's syntax: several words must all match, `'abc` is exact, `^abc` a prefix, `abc$` a suffix, `!abc` leaves out what has it, and `a | b` matches either. [Searching](Searching#narrowing-a-list-fzfs-syntax) has the whole of it.
 
 An incremental search (`C-s`, `C-r`) moves to the first match as you type. `C-s` and `C-r` go on to the next and previous match, wrapping round the buffer after saying they have reached its end; `RET` stops at the match, and `C-g` goes back to where the search began.
 
