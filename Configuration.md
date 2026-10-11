@@ -86,7 +86,11 @@ Keys are written as emacs writes them, in `nem.bind` and throughout this wiki:
 | `<backtab>` | Shift+Tab |
 
 Shift is written only on named keys. On a character the character carries its
-case: write `X`, never `S-x`, which is an error.
+case: write `X`, never `S-x`, which is an error. Hold Shift for a symbol as you
+would to type it: `M-!` is Alt+Shift+1, `M->` Alt+Shift+period.
+
+A key with Shift that nothing is bound to does what the same key without Shift
+does, as in emacs: Shift+Enter is `RET`.
 
 ### DEL is Backspace
 
@@ -98,9 +102,10 @@ wants `delete-backward-char`.
 ### C-h and <f1>
 
 `<f1>` is the help prefix: `<f1> b` lists the bindings, `<f1> k` describes a
-key. `C-h` is bound to the same, but works only in terminals that speak the
-extended keyboard protocol - kitty, foot, Ghostty, recent xterm. Elsewhere the
-terminal sends `C-h` as Backspace before nem sees it. Use `<f1>` to be sure.
+key. `C-h` is bound to the same, but works only in terminals that report
+Control beside the key, as xterm and others that speak its modifyOtherKeys do.
+Elsewhere the terminal sends `C-h` as Backspace before nem sees it, as it does
+to emacs. Use `<f1>` to be sure.
 
 ### Other keyboard layouts
 
